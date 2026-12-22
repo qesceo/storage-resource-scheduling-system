@@ -1,0 +1,21 @@
+{
+    "name": "jiuyu-fen/storage-resource-scheduling-system",
+    "description": "计算机存储资源调度系统 - 基于 PHP 的存储设备管理、资源分配、任务调度与性能监控后台系统",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4",
+        "ext-openssl": "*",
+        "ext-json": "*",
+        "slim/slim": "^4.0",
+        "slim/psr7": "^1.0"
+    },
+    "autoload": {
+        "classmap": [
+            "src/"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

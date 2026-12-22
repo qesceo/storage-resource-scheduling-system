@@ -17,3 +17,6 @@ composer.lock
 # 临时缓存目录
 tmp/
 cache/
+
+# 运行期日志（demo.php 生成）
+/runtime

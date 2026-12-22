@@ -37,36 +37,75 @@
 
 ```
 storage‑resource‑scheduling‑system
-├── src/                     # 项目源代码目录
-│   ├── entity/              # 实体类（存储设备、任务、性能、资源实体）
-│   ├── dto/                 # DTO数据传输对象
-│   ├── service/             # Service业务逻辑层
-│   ├── controller/          # Controller控制器
-│   ├── gui/                 # HTML页面视图
-│   ├── common/              # 公共组件：缓存、日志、加密、权限、审计、输入校验
-│   └── index.php            # 项目入口文件
-├── docs/                    # 项目文档
+├── src/                          # 项目源代码
+│   ├── index.php                 # Web 入口（Slim 4 路由 + 页面渲染）
+│   ├── bootstrap.php             # 服务装配入口，统一初始化组件
+│   ├── demo.php                  # 命令行演示脚本，一键跑通完整业务链路
+│   │
+│   ├── StorageDevice.php         # 存储设备实体
+│   ├── StorageDeviceDTO.php      # 存储设备 DTO
+│   ├── StorageDeviceService.php  # 设备管理业务层（增删改查 / 分页 / 导入导出）
+│   ├── StorageDeviceController.php # 设备管理控制器
+│   ├── StorageDeviceGUI.php      # 设备管理视图
+│   │
+│   ├── ResourceEntity.php        # 资源分配实体
+│   ├── ResourceDTO.php           # 资源模块返回对象
+│   ├── ResourceService.php       # 资源分配业务层
+│   ├── ResourceController.php    # 资源分配控制器
+│   ├── ResourceGUI.php           # 资源分配视图
+│   │
+│   ├── TaskEntity.php            # 调度任务实体
+│   ├── TaskDTO.php               # 任务模块返回对象
+│   ├── TaskService.php           # 任务调度业务层（优先级 / FIFO / 时间窗排序、执行状态机）
+│   ├── TaskController.php        # 任务调度控制器
+│   ├── TaskGUI.php               # 任务调度视图
+│   │
+│   ├── PerformanceRecord.php     # 性能采集记录
+│   ├── FaultRecord.php           # 故障预警记录
+│   ├── MigrationRecord.php       # 数据迁移记录
+│   ├── MonitorDTO.php            # 监控模块返回对象
+│   ├── MonitoringService.php     # 监控业务层（阈值预警 / 故障闭环 / 迁移跟踪 / 资源总览）
+│   ├── MonitoringController.php  # 监控控制器
+│   │
+│   ├── Logger.php                # 公共组件：运行日志
+│   ├── Auditor.php               # 公共组件：操作审计
+│   ├── Cache.php                 # 公共组件：内存缓存
+│   ├── Encryptor.php             # 公共组件：AES 加解密
+│   ├── PermissionManager.php     # 公共组件：权限校验
+│   └── InputValidator.php        # 公共组件：输入校验
+├── docs/                         # 项目文档
 │   ├── 计算机存储资源调度系统_操作手册.pdf
 │   └── 计算机存储资源调度系统_源代码.pdf
-├── .gitignore               # git忽略配置
-└── README.md                # 项目说明文档
+├── composer.json                 # Composer 依赖与自动加载配置
+├── .gitignore                    # git 忽略配置
+└── README.md                     # 项目说明文档
 ```
 
 ## 🚀快速运行
 
 ### 环境要求
 
-- PHP >=7.4
+- PHP >= 7.4
 - 开启 openssl 扩展（AES 加密依赖）
 - Composer（安装 Slim 框架依赖）
 
-### 部署步骤
+### 方式一：命令行演示（最快，直接看业务链路）
+
+无需 Web 服务器和 Composer，只要装了 PHP：
+
+```
+php src/demo.php
+```
+
+脚本会依次执行：新增设备 → 分配资源 → 创建任务 → 按优先级生成调度队列 → 执行任务 → 采集性能数据（使用率超阈值自动生成故障预警）→ 创建并执行数据迁移 → 资源总览统计，同时在 `runtime/` 下写入运行日志与审计日志。
+
+### 方式二：Web 方式运行
 
 1. 克隆代码到本地
 
 ```
-git clone https://gitee.com/jiuyu‑fen/storage‑resource‑scheduling‑system.git
-cd storage‑resource‑scheduling‑system
+git clone https://gitee.com/jiuyu-fen/storage-resource-scheduling-system.git
+cd storage-resource-scheduling-system
 ```
 
 2. 安装项目依赖
@@ -83,8 +122,7 @@ php -S 127.0.0.1:8000 -t src
 
 4. 浏览器访问 `http://127.0.0.1:8000`
 
-> 
-> 提示：本示例内存模拟数据，可自行扩展 MySQL 数据库持久化存储。
+> 提示：本示例为内存模拟数据，重启后数据重置，可自行扩展 MySQL 数据库持久化存储。
 
 ## 📄项目文档
 
